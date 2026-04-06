@@ -1,0 +1,50 @@
+Entorno (Windows) — aplicación de investigación (sin nombre comercial)
+=======================================================================
+
+Incluye:
+  - Expo SDK 53, React Native, TypeScript
+  - Navegación por pestañas (React Navigation)
+  - Persistencia local (AsyncStorage): mediciones y evaluación
+  - Soporte web (react-native-web) para pruebas en localhost
+  - Iconografía (@expo/vector-icons)
+
+Desde la carpeta "mobile":
+  npm install
+  npm run dev          — Metro + Web en http://localhost:8090 (usa --web; evita pantalla en blanco)
+  npm run dev:web      — igual que dev (modo web explícito)
+  npm run android / ios / web
+  npm run lint
+  npm run format
+
+Desde la raíz "APLICACIÓN":
+  npm run dev / npm run dev:web  — delegan en mobile/
+
+Inicio de sesión (3 roles; desarrollo centrado en paciente):
+  - Cada apertura o recarga muestra el acceso (no se restaura sesión guardada).
+  - Paciente · paciente@demo.local · Paciente2026!
+  - Tutor · tutor@demo.local · Tutor2026!
+  - Médico · medico@demo.local · Medico2026!
+  El rol seleccionado debe coincidir con la cuenta. Tutor/médico muestran pantalla “en preparación”.
+
+Datos de demostración en Monitoreo (primera vez sin mediciones):
+  - La primera vez que no hay ninguna medición guardada, la app crea sola ~52 lecturas
+    repartidas en unos 90 días, con tendencia a empeorar (para ver gráficas, tablas y distribución).
+  - Si borra todas las mediciones después de eso, la lista queda vacía (no se vuelve a rellenar sola).
+  - Para forzar otra carga de ejemplo: borre el almacenamiento de la app o, en código,
+    clearProgressiveDemoSeedFlag() (src/lib/progressiveDemoReadings.ts) y deje la lista vacía.
+
+Pestañas principales (alineadas al documento):
+  - Monitoreo: registro PA, metas semanales, exportación de texto
+  - Educación: módulos + progreso (gamificación ligera)
+  - Evaluación: Likert tipo TAM (1–5) + comentarios
+  - Marco legal: 1581, 2654, 8430 y disclaimer clínico
+
+UX responsive (desde la base):
+  - useWindowDimensions + hook useResponsive: ancho máximo de columna en tablet/web, márgenes
+    adaptables, barra de pestañas más alta en tablet, tipografía escalada con fontScale (accesibilidad).
+  - ResponsiveContainer: centra el contenido y evita líneas demasiado largas en pantallas anchas.
+
+Notas:
+  - Si antes veías página en blanco: faltaba el módulo web "expo-asset" (iconos/web). Ya queda instalado con expo install.
+  - Si el puerto está ocupado, ejecuta: npx expo start --web --localhost --port 8092
+  - Para PDFs nativos / SQLite avanzado / backend: siguientes iteraciones

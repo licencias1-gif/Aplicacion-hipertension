@@ -1,0 +1,28 @@
+# LaTeX (artefactos regenerables en la raíz del proyecto)
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# App móvil (Expo / Node) — rutas desde la raíz del repo
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/expo-env.d.ts
+mobile/.metro-health-check*
+mobile/*.tsbuildinfo
+mobile/ios/
+mobile/android/
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+
+# SO
+.DS_Store
+Thumbs.db

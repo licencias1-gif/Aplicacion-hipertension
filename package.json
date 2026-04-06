@@ -1,0 +1,13 @@
+{
+  "name": "aplicacion-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix mobile run dev",
+    "start": "npm --prefix mobile run start",
+    "dev:web": "npm --prefix mobile run dev:web",
+    "android": "npm --prefix mobile run android",
+    "web": "npm --prefix mobile run web",
+    "lint": "npm --prefix mobile run lint",
+    "format": "npm --prefix mobile run format"
+  }
+}

@@ -1,0 +1,9 @@
+paciente@demo.local
+Paciente2026!
+(Identificador para el tutor: pestaña Perfil del paciente, al final.)
+
+tutor@demo.local
+Tutor2026!
+
+medico@demo.local
+Medico2026!
